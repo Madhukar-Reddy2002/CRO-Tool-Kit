@@ -69,7 +69,7 @@ import {
   getDecision,
   parsePasted,
   revenueImpact,
-} from './utils';
+} from './Utils.js';
 
 /* -------------------------------------------------------------------------- */
 /* Constants                                                                  */
