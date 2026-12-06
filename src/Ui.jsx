@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { useAppear, useCountUp } from './hooks';
-import { formatSigned } from './utils';
+import { useAppear, useCountUp } from './Hooks.js';
+import { formatSigned } from './Utils.js';
 
 /* -------------------------------------------------------------------------- */
 /* Class tokens                                                               */
