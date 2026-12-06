@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+/* Vite demo styles removed: the centered #root and width cap fought the layout. */
+#root {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  text-align: left;
+}
+
+.ab-app {
+  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Numbers line up in columns and tables. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native spinners are replaced by sliders and the +/- stepper. */
+.ab-app input[type='number']::-webkit-outer-spin-button,
+.ab-app input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.ab-app input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ------------------------------- Sliders -------------------------------- */
+
+.ab-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #0f766e var(--fill, 0%), #e2e8f0 var(--fill, 0%));
+  outline: none;
+  cursor: pointer;
+}
+.ab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #0f766e;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+  transition: transform 0.15s ease;
+}
+.ab-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ab-range:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+.ab-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #0f766e;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+}
+.ab-range:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 8px;
+}
+
+/* ------------------------------- Details -------------------------------- */
+
+.ab-details > summary {
+  list-style: none;
+}
+.ab-details > summary::-webkit-details-marker {
+  display: none;
+}
+.ab-details[open] > summary .chev {
+  transform: rotate(90deg);
+}
+.ab-details[open] > div {
+  animation: ab-rise 0.25s ease-out both;
+}
+
+/* ------------------------------ Animations ------------------------------ */
+
+@keyframes ab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: ab-rise 0.35s ease-out both;
+}
+
+@keyframes ab-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: ab-pop 0.45s ease-out both;
+}
+
+@keyframes ab-toast {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-in {
+  animation: ab-toast 0.25s ease-out both;
+}
+
+.tip {
+  animation: ab-rise 0.15s ease-out both;
+}
+
+/* -------------------------------- Print --------------------------------- */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .ab-app {
+    background: #fff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-app *,
+  .ab-app *::before,
+  .ab-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
