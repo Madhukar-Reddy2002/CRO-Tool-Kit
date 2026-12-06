@@ -31,7 +31,7 @@ import {
   parseWholeNumber,
   parseDecimal,
 } from './stats';
-import { useToasts } from './hooks';
+import { useToasts } from './Hooks.js';
 import {
   AnimatedNumber,
   Banner,
